@@ -12,8 +12,11 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const EXCUSE =
-  'I rolled the database back to before the bug existed; unfortunately, that was also before the company existed.';
+// The blame and the twist kept apart, the way the bot delivers them:
+// a reasonable-sounding fix first, then the part nobody asked about.
+const BLAME = 'I rolled the database back to before the bug existed';
+const TWIST = 'unfortunately, that was also before the company existed.';
+const EXCUSE = `${BLAME}; ${TWIST}`;
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outputDir, { recursive: true });
